@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>抖音城市号 · 销售龙虎榜</title>
+<style>
+:root{
+  --bg:#F4F1EA; --card:#FFFFFF; --ink:#1B1A17; --muted:#8A8478;
+  --camel:#A67C52; --gold:#B8912F; --line:#E6E1D5;
+  --up:#C23A2B; --down:#1E8E5A; --dark:#211E19;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink); overflow-x:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  font-size:15px; line-height:1.5;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,241,234,.94);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.hd{max-width:1080px;margin:0 auto;padding:11px 16px;display:flex;align-items:center;gap:11px}
+.hd .logo{
+  width:38px;height:38px;border-radius:10px;background:var(--dark);color:#F4F1EA;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;flex:none;
+}
+.hd h1{font-size:16px;font-weight:800;letter-spacing:1.5px;white-space:nowrap}
+.hd .sub{font-size:10.5px;color:var(--muted);letter-spacing:1px;white-space:nowrap}
+.hd .spacer{flex:1;min-width:0}
+.ver{font-size:10.5px;color:var(--muted);text-align:right;line-height:1.35;white-space:nowrap}
+.btn{
+  border:none;cursor:pointer;font-family:inherit;
+  background:var(--dark);color:#F4F1EA;font-size:12.5px;font-weight:600;
+  padding:9px 15px;border-radius:999px;letter-spacing:.5px;flex:none;white-space:nowrap;
+}
+.btn:active{transform:scale(.96)}
+
+/* ---------- hero ---------- */
+.hero{padding:28px 4px 6px}
+.hero .kicker{font-size:10.5px;letter-spacing:3px;color:var(--camel);font-weight:700;margin-bottom:7px}
+.hero .date{font-size:clamp(28px,6vw,44px);font-weight:900;letter-spacing:1.5px;line-height:1.18}
+.hero .date .day{color:var(--camel)}
+.hero .note{font-size:11.5px;color:var(--muted);margin-top:7px;letter-spacing:.5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px 11px;min-width:0}
+.stat .k{font-size:10.5px;color:var(--muted);letter-spacing:1.5px;margin-bottom:6px;white-space:nowrap}
+.stat .v{font-size:clamp(17px,3.2vw,25px);font-weight:900;letter-spacing:.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat .v.name{font-size:clamp(14px,2.4vw,18px);letter-spacing:.5px;overflow:hidden;text-overflow:ellipsis}
+.stat .s{font-size:10.5px;color:var(--camel);margin-top:3px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat.hl{background:var(--dark);border-color:var(--dark);color:#F4F1EA}
+.stat.hl .k{color:#B9B2A4}
+.stat.hl .s{color:#D3B877}
+.stat.hl .s .up{color:#E8836F}
+
+/* ---------- sections ---------- */
+section{margin-top:34px;scroll-margin-top:64px}
+.sec-hd{display:flex;align-items:baseline;gap:10px;margin-bottom:6px;padding:0 4px;flex-wrap:wrap}
+.sec-hd .no{font-size:11px;color:var(--camel);font-weight:800;letter-spacing:2px}
+.sec-hd h2{font-size:clamp(18px,3.4vw,23px);font-weight:900;letter-spacing:1.5px}
+.sec-hd .tag{font-size:10.5px;font-weight:700;color:var(--camel);border:1px solid var(--camel);border-radius:999px;padding:2px 10px;letter-spacing:.5px;white-space:nowrap}
+.sec-desc{font-size:11.5px;color:var(--muted);padding:0 4px;margin-bottom:14px;letter-spacing:.3px}
+
+/* ---------- podium ---------- */
+.podium{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:10px;align-items:end;margin-bottom:12px}
+.pod.p2{order:1}.pod.p1{order:2}.pod.p3{order:3}
+.pod{
+  position:relative;overflow:hidden;background:var(--card);min-width:0;
+  border:1px solid var(--line);border-radius:14px;
+  padding:16px 14px 14px;display:flex;flex-direction:column;
+}
+.pod::before{content:'';position:absolute;left:0;right:0;top:0;height:3px}
+.pod.p1::before{background:linear-gradient(90deg,#E9C46A,#B8912F)}
+.pod.p2::before{background:#B9BEC4}
+.pod.p3::before{background:#C08A5E}
+.pod .watermark{
+  position:absolute;right:8px;top:6px;font-size:52px;font-weight:900;line-height:1;
+  color:rgba(27,26,23,.05);letter-spacing:-2px;font-variant-numeric:tabular-nums;pointer-events:none;
+}
+.pod .medal{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--muted);margin-bottom:8px}
+.pod .city{font-size:clamp(14.5px,2.2vw,18px);font-weight:800;letter-spacing:.5px;line-height:1.25;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .dy{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod .amt{font-size:clamp(22px,3.6vw,32px);font-weight:900;margin-top:12px;font-variant-numeric:tabular-nums;letter-spacing:.3px;line-height:1.1}
+.pod .gap{font-size:11px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums;min-height:16px}
+.pod .pills{margin-top:8px;min-height:20px}
+.pod.p1{background:var(--dark);border-color:var(--dark);color:#F4F1EA;padding:20px 18px 16px}
+.pod.p1 .medal{color:#D3B877}
+.pod.p1 .watermark{color:rgba(244,241,234,.07)}
+.pod.p1 .dy{color:#B9B2A4}
+.pod.p1 .amt{color:#E9C46A;font-size:clamp(26px,4.4vw,40px);margin-top:14px}
+.pod.p1 .gap{color:#B9B2A4}
+.champ-tag{display:inline-block;background:var(--gold);color:#fff;border-radius:999px;padding:3px 12px;font-size:10.5px;font-weight:800;letter-spacing:2px}
+
+/* ---------- list rows ---------- */
+.rows{display:flex;flex-direction:column;gap:7px}
+.row{
+  background:var(--card);border:1px solid var(--line);border-radius:13px;
+  padding:11px 14px;display:flex;align-items:center;gap:12px;min-width:0;
+}
+.row .rk{
+  width:32px;height:32px;border-radius:9px;background:var(--bg);flex:none;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;
+}
+.row .who{flex:1;min-width:0}
+.row .track{flex:0 0 150px;height:4px;background:#EFEBE0;border-radius:3px;overflow:hidden;margin-left:14px}
+.row .track i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#E0C992,#B8912F)}
+.row .nums{text-align:right;flex:none;margin-left:auto}
+.row .city{font-weight:800;font-size:14.5px;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .line2{font-size:11px;color:#8B8578;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.row .nums{text-align:right;flex:none}
+.row .amt{font-weight:900;font-size:16.5px;font-variant-numeric:tabular-nums;letter-spacing:.2px;white-space:nowrap}
+.row .gap-line{font-size:10.5px;color:#8B8578;font-variant-numeric:tabular-nums;margin-top:2px;white-space:nowrap}
+.row .delta-line{margin-top:3px;white-space:nowrap}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:1.5px 7px;font-variant-numeric:tabular-nums;letter-spacing:.2px;vertical-align:1px}
+.pill.up{color:var(--up);background:rgba(194,58,43,.08)}
+.pill.down{color:var(--down);background:rgba(30,142,90,.08)}
+.pill.flat{color:var(--muted);background:#EFEBE1}
+.pill.new{color:#fff;background:var(--camel)}
+.pill.dark-up{background:rgba(232,131,111,.16);color:#E8836F}
+.pill.dark-down{background:rgba(90,200,150,.14);color:#6FCFA2}
+.pill.dark-flat{background:rgba(255,255,255,.1);color:#B9B2A4}
+
+/* ---------- chase ---------- */
+.chase-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:9px}
+.chase{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 15px;display:flex;align-items:center;gap:11px;min-width:0;overflow:hidden}
+.chase .fire{
+  width:34px;height:34px;border-radius:50%;flex:none;font-size:15px;
+  background:linear-gradient(135deg,#EFD9A4,#C9A45C);
+  display:flex;align-items:center;justify-content:center;
+}
+.chase .info{flex:1;min-width:0}
+.chase .pair{font-weight:800;font-size:13.5px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chase .pair .from{color:var(--camel)}
+.chase .pair .no{color:var(--muted);font-weight:700;font-size:11.5px}
+.chase .pair .to{color:var(--muted);font-weight:700}
+.chase .gap{font-size:11.5px;color:var(--muted);margin-top:2px}
+.chase .gap b{color:var(--up);font-size:13.5px;font-variant-numeric:tabular-nums}
+.chase .tag{flex:none;font-size:9.5px;font-weight:800;color:#fff;background:var(--up);border-radius:999px;padding:3px 9px;letter-spacing:1.5px}
+
+/* ---------- mtd top3 ---------- */
+.mtd-top{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:11px}
+.mtd-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px;position:relative;overflow:hidden;min-width:0}
+.mtd-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+.mtd-card.m1::before{background:var(--gold)}
+.mtd-card.m2::before{background:#B9BEC4}
+.mtd-card.m3::before{background:#C08A5E}
+.mtd-card .pos{font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--muted)}
+.mtd-card .city{font-weight:800;font-size:clamp(13.5px,2.1vw,16px);margin-top:5px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtd-card .dy{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.mtd-card .amt{font-weight:900;font-size:clamp(16px,2.8vw,22px);margin-top:7px;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.2px}
+.mtd-card .gap-line{font-size:10.5px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mtd-card .pills{margin-top:6px;min-height:18px}
+.mtd-card.m1{background:var(--dark);border-color:var(--dark);color:#F4F1EA}
+.mtd-card.m1 .pos{color:#D3B877}
+.mtd-card.m1 .dy,.mtd-card.m1 .gap-line{color:#B9B2A4}
+.mtd-card.m1 .amt{color:#E9C46A}
+
+/* ---------- more button ---------- */
+.more-wrap{display:none;justify-content:center;margin-top:11px}
+.more{
+  background:transparent;border:1px solid var(--line);color:var(--muted);
+  font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.5px;
+  padding:9px 22px;border-radius:999px;cursor:pointer;
+}
+.more:active{transform:scale(.97)}
+
+/* ---------- footer ---------- */
+footer{margin-top:44px;border-top:1px solid var(--line);padding:20px 4px 0;font-size:11.5px;color:var(--muted);line-height:1.9;letter-spacing:.3px}
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(16px);
+  background:var(--dark);color:#F4F1EA;padding:11px 20px;border-radius:999px;
+  font-size:12.5px;font-weight:600;letter-spacing:.5px;opacity:0;pointer-events:none;
+  transition:all .3s;z-index:99;max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.fade{animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media (max-width:640px){
+  .wrap{padding:0 13px 48px}
+  .hd{padding:9px 13px;gap:9px}
+  .hd .logo{width:34px;height:34px;font-size:17px;border-radius:9px}
+  .hd h1{font-size:14px;letter-spacing:1px}
+  .hd .sub{display:none}
+  .hd .ver{display:none}
+  .btn{padding:8px 13px;font-size:12px}
+  .hero{padding:22px 2px 4px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+  .stat{padding:11px 12px 10px;border-radius:12px}
+  .stat .v{font-size:19px}
+  .stat .v.name{font-size:15px}
+  /* 领奖台在手机上改为竖向阶梯：#1 全宽深色，#2/#3 一行 */
+  .podium{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+  .pod{padding:13px 14px 12px}
+  .pod.p1{order:1;padding:16px 16px 14px}
+  .pod.p2{order:2}
+  .pod.p3{order:3}
+  .pod.p2,.pod.p3{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;row-gap:0}
+  .pod.p2 .medal,.pod.p3 .medal{grid-column:1;margin-bottom:2px}
+  .pod.p2 .city,.pod.p3 .city{grid-column:1;font-size:15px}
+  .pod.p2 .dy,.pod.p3 .dy{grid-column:1}
+  .pod.p2 .amt,.pod.p3 .amt{grid-column:2;grid-row:1/3;margin-top:0;font-size:22px;text-align:right}
+  .pod.p2 .gap,.pod.p3 .gap{grid-column:1;margin-top:4px;min-height:0}
+  .pod.p2 .pills,.pod.p3 .pills{grid-column:2;grid-row:3;justify-self:end;margin-top:4px}
+  .pod .watermark{font-size:40px;top:2px}
+  .pod.p2 .watermark,.pod.p3 .watermark{display:none}
+  .row{padding:10px 12px;gap:10px;border-radius:12px}
+  .row .rk{width:28px;height:28px;font-size:13px;border-radius:8px}
+  .row .track{display:none}
+  .row .city{font-size:14px}
+  .row .amt{font-size:15.5px}
+  .mtd-top{grid-template-columns:1fr;gap:7px}
+  .mtd-card{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;padding:11px 13px}
+  .mtd-card .pos{grid-column:1}
+  .mtd-card .city{grid-column:1;margin-top:2px}
+  .mtd-card .dy{grid-column:1}
+  .mtd-card .amt{grid-column:2;grid-row:1/3;margin-top:0;font-size:19px;text-align:right}
+  .mtd-card .gap-line{grid-column:1;margin-top:3px}
+  .mtd-card .pills{grid-column:2;grid-row:3;justify-self:end;margin-top:3px}
+  .chase-grid{grid-template-columns:minmax(0,1fr)}
+  /* 手机端折叠：每榜先显示 10 条 */
+  .rows.collapsed .row:nth-child(n+11){display:none}
+  .more-wrap{display:flex}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <div class="logo">榜</div>
+    <div>
+      <h1>抖音城市号 · 销售龙虎榜</h1>
+      <div class="sub">ONLY 城市号作战室 · 每日更新</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="ver" id="verBox"></div>
+    <button class="btn" id="uploadBtn">上传 Excel</button>
+    <input type="file" id="fileInput" accept=".xlsx,.xls" style="display:none">
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero fade">
+    <div class="kicker">CITY ACCOUNT BATTLE REPORT</div>
+    <div class="date" id="heroDate"></div>
+    <div class="note">数据截至昨日 24:00 · 榜单以净销为口径 · 涨红跌绿</div>
+    <div class="stats" id="heroStats"></div>
+  </div>
+
+  <section id="secDaily">
+    <div class="sec-hd"><span class="no">01</span><h2>昨日龙虎榜</h2><span class="tag" id="dailyTag"></span></div>
+    <div class="sec-desc">前 3 名登上领奖台 · 每行显示「较前日」多卖 / 少卖，以及「距上一名」还差多少</div>
+    <div class="podium" id="podium"></div>
+    <div class="rows collapsed" id="dailyRows"></div>
+    <div class="more-wrap"><button class="more" id="dailyMore"></button></div>
+  </section>
+
+  <section id="secChase">
+    <div class="sec-hd"><span class="no">02</span><h2>正在追赶</h2><span class="tag">距离上一名还有多少</span></div>
+    <div class="sec-desc">昨日榜上差距最小的几组对决 · 差一点点，明天就能翻盘</div>
+    <div class="chase-grid" id="chaseGrid"></div>
+  </section>
+
+  <section id="secMtd">
+    <div class="sec-hd"><span class="no">03</span><h2>本月战绩 MTD</h2><span class="tag" id="mtdTag"></span></div>
+    <div class="sec-desc">当月累计净销排行 · 右侧箭头为「对比上月同榜」的名次变化</div>
+    <div class="mtd-top" id="mtdTop"></div>
+    <div class="rows collapsed" id="mtdRows"></div>
+    <div class="more-wrap"><button class="more" id="mtdMore"></button></div>
+  </section>
+
+  <footer>
+    <b>每天怎么更新</b>：点右上角「上传 Excel」，选择最新的《抖音城市号数据看板.xlsx》，页面会自动识别昨日 / 前日 / 本月 / 上月四个 Sheet 并重算全部排名，无需改页面。<br>
+    新增城市号自动识别 · 排名 / 与上一名差距 / 较前日涨跌 / 名次变化 全部自动计算 · 数据保存在本机浏览器，刷新不丢失。<br>
+    <span id="footVer"></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="xlsx.full.min.js"></script>
+<script>
+if(typeof XLSX==='undefined'){
+  document.write('<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"><\/script>');
+}
+</script>
+<script>
+/* ================= 数据 ================= */
+const EMBED = {"ver": "2026-11-20-110345", "t1": [{"c": "南方", "a": "ONLY南京", "d": "ONLY官方服饰", "g": 467465, "n": 280751}, {"c": "南方", "a": "ONLY成都", "d": "ONLY时尚服饰", "g": 270641, "n": 148768}, {"c": "南方", "a": "ONLY徐州", "d": "ONLY服饰", "g": 211915, "n": 144744}, {"c": "南方", "a": "ONLY重庆", "d": "ONLY服饰与配件", "g": 203128, "n": 122732}, {"c": "北方", "a": "ONLY郑州熙地港", "d": "ONLY郑州女装", "g": 147062, "n": 113396}, {"c": "南方", "a": "ONLY成都春熙店", "d": "ONLY精选女装", "g": 125932, "n": 88124}, {"c": "南方", "a": "ONLY成都龙湖店", "d": "ONLY轻奢服饰", "g": 123575, "n": 82125}, {"c": "南方", "a": "ONLY江阴", "d": "ONLY江阴店", "g": 94611, "n": 64170}, {"c": "南方", "a": "ONLY徐州2号", "d": "ONLY时装专卖店生活馆", "g": 92034, "n": 59499}, {"c": "南方", "a": "ONLY无锡", "d": "ONLY女装", "g": 70862, "n": 47757}, {"c": "北方", "a": "ONLY北京·西单大悦城", "d": "ONLY北京", "g": 70189, "n": 46491}, {"c": "北方", "a": "ONLY沈阳", "d": "ONLY时尚女装", "g": 49903, "n": 36549}, {"c": "南方", "a": "ONLY武汉2", "d": "ONLY风尚女装", "g": 50161, "n": 32561}, {"c": "北方", "a": "ONLY长沙", "d": "ONLY官方女装", "g": 31799, "n": 28843}, {"c": "南方", "a": "ONLY常州", "d": "ONLY常州店", "g": 40511, "n": 26243}, {"c": "北方", "a": "ONLY济南", "d": "ONLY官方穿搭甄选", "g": 35702, "n": 24154}, {"c": "南方", "a": "ONLY重庆时代天街", "d": "ONLY时代天街", "g": 37359, "n": 21137}, {"c": "北方", "a": "ONLY天津", "d": "ONLY甄选专柜", "g": 21711, "n": 17859}, {"c": "北方", "a": "ONLY服饰搭配-郑州", "d": "ONLY官方时尚服饰", "g": 25496, "n": 17831}, {"c": "南方", "a": "ONLY成都锦宸", "d": "ONLY时装专卖店", "g": 25859, "n": 17034}, {"c": "北方", "a": "ONLY石家庄", "d": "ONLY服装专卖店风尚馆", "g": 27028, "n": 15176}, {"c": "北方", "a": "ONLY北京中心", "d": "ONLY时尚推荐官", "g": 18114, "n": 13608}, {"c": "北方", "a": "ONLY北京3", "d": "ONLY官方时髦女装", "g": 19465, "n": 13251}, {"c": "南方", "a": "ONLY安徽抖音店", "d": "ONLY安徽", "g": 24026, "n": 13007}, {"c": "北方", "a": "ONLY天津2", "d": "ONLY女装官方号", "g": 9134, "n": 6677}, {"c": "南方", "a": "ONLY南京2店", "d": "ONLY时装专卖店衣橱", "g": 10092, "n": 5847}, {"c": "北方", "a": "ONLY通辽", "d": "ONLY女装服饰", "g": 10768, "n": 5489}, {"c": "南方", "a": "ONLY上海", "d": "ONLY上海", "g": 7296, "n": 4200}, {"c": "北方", "a": "ONLY黑龙江2", "d": "ONLY服装专卖店甄选女装", "g": 7376, "n": 4171}, {"c": "南方", "a": "ONLY昆明金鹰", "d": "ONLY时装专卖店服饰", "g": 3537, "n": 2926}, {"c": "北方", "a": "ONLY长沙2", "d": "ONLY服装专卖店轻奢女装", "g": 4502, "n": 2620}, {"c": "南方", "a": "ONLY杭州", "d": "ONLY时髦女装", "g": 4326, "n": 1836}, {"c": "南方", "a": "ONLY深圳kkone", "d": "ONLY绫致服装专卖店", "g": 659, "n": 0}], "t2": [{"c": "南方", "a": "ONLY南京", "d": "ONLY官方服饰", "g": 594083, "n": 332716}, {"c": "南方", "a": "ONLY重庆", "d": "ONLY服饰与配件", "g": 279865, "n": 165034}, {"c": "南方", "a": "ONLY徐州", "d": "ONLY服饰", "g": 198348, "n": 125901}, {"c": "南方", "a": "ONLY成都", "d": "ONLY时尚服饰", "g": 211408, "n": 104703}, {"c": "南方", "a": "ONLY江阴", "d": "ONLY江阴店", "g": 111573, "n": 72749}, {"c": "南方", "a": "ONLY成都龙湖店", "d": "ONLY轻奢服饰", "g": 99099, "n": 62692}, {"c": "南方", "a": "ONLY徐州2号", "d": "ONLY时装专卖店生活馆", "g": 91936, "n": 53158}, {"c": "南方", "a": "ONLY无锡", "d": "ONLY女装", "g": 88357, "n": 52718}, {"c": "南方", "a": "ONLY成都春熙店", "d": "ONLY精选女装", "g": 89232, "n": 51908}, {"c": "南方", "a": "ONLY常州", "d": "ONLY常州店", "g": 56646, "n": 39838}, {"c": "北方", "a": "ONLY北京·西单大悦城", "d": "ONLY北京", "g": 44269, "n": 26373}, {"c": "北方", "a": "ONLY济南", "d": "ONLY官方穿搭甄选", "g": 39787, "n": 22999}, {"c": "北方", "a": "ONLY沈阳", "d": "ONLY时尚女装", "g": 30787, "n": 22894}, {"c": "北方", "a": "ONLY北京3", "d": "ONLY官方时髦女装", "g": 34060, "n": 21245}, {"c": "北方", "a": "ONLY长沙", "d": "ONLY官方女装", "g": 29583, "n": 20904}, {"c": "北方", "a": "ONLY郑州熙地港", "d": "ONLY郑州女装", "g": 37469, "n": 18939}, {"c": "南方", "a": "ONLY重庆时代天街", "d": "ONLY时代天街", "g": 33987, "n": 18233}, {"c": "南方", "a": "ONLY武汉2", "d": "ONLY风尚女装", "g": 25596, "n": 16546}, {"c": "北方", "a": "ONLY北京中心", "d": "ONLY时尚推荐官", "g": 24090, "n": 15334}, {"c": "北方", "a": "ONLY服饰搭配-郑州", "d": "ONLY官方时尚服饰", "g": 21183, "n": 15288}, {"c": "南方", "a": "ONLY安徽抖音店", "d": "ONLY安徽", "g": 23747, "n": 14524}, {"c": "北方", "a": "ONLY石家庄", "d": "ONLY服装专卖店风尚馆", "g": 24384, "n": 11809}, {"c": "南方", "a": "ONLY南京2店", "d": "ONLY时装专卖店衣橱", "g": 17179, "n": 11719}, {"c": "北方", "a": "ONLY天津", "d": "ONLY甄选专柜", "g": 15001, "n": 8262}, {"c": "南方", "a": "ONLY上海", "d": "ONLY上海", "g": 12047, "n": 5465}, {"c": "北方", "a": "ONLY天津2", "d": "ONLY女装官方号", "g": 7086, "n": 5053}, {"c": "南方", "a": "ONLY昆明金鹰", "d": "ONLY时装专卖店服饰", "g": 6963, "n": 4102}, {"c": "北方", "a": "ONLY黑龙江2", "d": "ONLY服装专卖店甄选女装", "g": 6005, "n": 3820}, {"c": "南方", "a": "ONLY杭州", "d": "ONLY时髦女装", "g": 3981, "n": 2282}, {"c": "北方", "a": "ONLY通辽", "d": "ONLY女装服饰", "g": 2747, "n": 2124}, {"c": "北方", "a": "ONLY长沙2", "d": "ONLY服装专卖店轻奢女装", "g": 4388, "n": 1908}, {"c": "南方", "a": "ONLY深圳kkone", "d": "ONLY绫致服装专卖店", "g": 1738, "n": 869}, {"c": "南方", "a": "ONLY苏州中心", "d": "ONLY时装女装专卖店", "g": 618, "n": 349}, {"c": "南方", "a": "ONLY成都锦宸", "d": "ONLY时装专卖店", "g": 592, "n": 297}], "mtd": [{"c": "南方", "a": "ONLY南京", "d": "ONLY官方服饰", "g": 4711164, "n": 1348474}, {"c": "南方", "a": "ONLY重庆", "d": "ONLY服饰与配件", "g": 3806917, "n": 1101829}, {"c": "南方", "a": "ONLY徐州", "d": "ONLY服饰", "g": 3131977, "n": 986775}, {"c": "南方", "a": "ONLY成都", "d": "ONLY时尚服饰", "g": 3249247, "n": 845218}, {"c": "南方", "a": "ONLY无锡", "d": "ONLY女装", "g": 2525644, "n": 784322}, {"c": "南方", "a": "ONLY江阴", "d": "ONLY江阴店", "g": 2032091, "n": 659275}, {"c": "北方", "a": "ONLY北京·西单大悦城", "d": "ONLY北京", "g": 1837256, "n": 577749}, {"c": "南方", "a": "ONLY成都龙湖店", "d": "ONLY轻奢服饰", "g": 1904661, "n": 565349}, {"c": "南方", "a": "ONLY徐州2号", "d": "ONLY时装专卖店生活馆", "g": 1854719, "n": 552518}, {"c": "北方", "a": "ONLY郑州熙地港", "d": "ONLY郑州女装", "g": 1780621, "n": 549718}, {"c": "南方", "a": "ONLY成都春熙店", "d": "ONLY精选女装", "g": 1550704, "n": 524296}, {"c": "南方", "a": "ONLY重庆时代天街", "d": "ONLY时代天街", "g": 1069882, "n": 327872}, {"c": "北方", "a": "ONLY沈阳", "d": "ONLY时尚女装", "g": 994395, "n": 306269}, {"c": "南方", "a": "ONLY常州", "d": "ONLY常州店", "g": 898883, "n": 291646}, {"c": "北方", "a": "ONLY长沙", "d": "ONLY官方女装", "g": 531037, "n": 203857}, {"c": "南方", "a": "ONLY武汉2", "d": "ONLY风尚女装", "g": 666698, "n": 187720}, {"c": "北方", "a": "ONLY济南", "d": "ONLY官方穿搭甄选", "g": 585029, "n": 178813}, {"c": "北方", "a": "ONLY北京3", "d": "ONLY官方时髦女装", "g": 468650, "n": 168165}, {"c": "北方", "a": "ONLY服饰搭配-郑州", "d": "ONLY官方时尚服饰", "g": 409615, "n": 144215}, {"c": "南方", "a": "ONLY成都锦宸", "d": "ONLY时装专卖店", "g": 514964, "n": 144022}, {"c": "北方", "a": "ONLY北京中心", "d": "ONLY时尚推荐官", "g": 357345, "n": 123267}, {"c": "南方", "a": "ONLY安徽抖音店", "d": "ONLY安徽", "g": 385579, "n": 113233}, {"c": "北方", "a": "ONLY天津", "d": "ONLY甄选专柜", "g": 366853, "n": 104208}, {"c": "南方", "a": "ONLY南京2店", "d": "ONLY时装专卖店衣橱", "g": 346099, "n": 98716}, {"c": "北方", "a": "ONLY石家庄", "d": "ONLY服装专卖店风尚馆", "g": 239276, "n": 75004}, {"c": "北方", "a": "ONLY天津2", "d": "ONLY女装官方号", "g": 196925, "n": 66828}, {"c": "北方", "a": "ONLY通辽", "d": "ONLY女装服饰", "g": 159381, "n": 46783}, {"c": "南方", "a": "ONLY昆明金鹰", "d": "ONLY时装专卖店服饰", "g": 101933, "n": 30973}, {"c": "南方", "a": "ONLY上海", "d": "ONLY上海", "g": 102105, "n": 30847}, {"c": "北方", "a": "ONLY黑龙江2", "d": "ONLY服装专卖店甄选女装", "g": 65727, "n": 22332}, {"c": "南方", "a": "ONLY杭州", "d": "ONLY时髦女装", "g": 47521, "n": 10374}, {"c": "北方", "a": "ONLY长沙2", "d": "ONLY服装专卖店轻奢女装", "g": 9388, "n": 4677}, {"c": "南方", "a": "ONLY苏州中心", "d": "ONLY时装女装专卖店", "g": 16435, "n": 3637}, {"c": "南方", "a": "ONLY深圳kkone", "d": "ONLY绫致服装专卖店", "g": 12526, "n": 3115}], "prev": [{"c": "南方", "a": "ONLY重庆", "d": "ONLY服饰与配件", "g": 7744877, "n": 1806382}, {"c": "南方", "a": "ONLY徐州", "d": "ONLY服饰", "g": 6033696, "n": 1167513}, {"c": "南方", "a": "ONLY江阴", "d": "ONLY江阴店", "g": 4748424, "n": 1047949}, {"c": "南方", "a": "ONLY南京", "d": "ONLY官方服饰", "g": 5434450, "n": 1045918}, {"c": "南方", "a": "ONLY无锡", "d": "ONLY女装", "g": 4255568, "n": 1039868}, {"c": "南方", "a": "ONLY成都", "d": "ONLY时尚服饰", "g": 6396494, "n": 1039184}, {"c": "北方", "a": "ONLY北京·西单大悦城", "d": "ONLY北京", "g": 3479505, "n": 908579}, {"c": "南方", "a": "ONLY成都龙湖店", "d": "ONLY轻奢服饰", "g": 3860540, "n": 807260}, {"c": "北方", "a": "ONLY郑州熙地港", "d": "ONLY郑州女装", "g": 3057623, "n": 770799}, {"c": "南方", "a": "ONLY成都春熙店", "d": "ONLY精选女装", "g": 3118993, "n": 713584}, {"c": "南方", "a": "ONLY徐州2号", "d": "ONLY时装专卖店生活馆", "g": 2427049, "n": 557917}, {"c": "南方", "a": "ONLY常州", "d": "ONLY常州店", "g": 2228483, "n": 486553}, {"c": "南方", "a": "ONLY重庆时代天街", "d": "ONLY时代天街", "g": 1923580, "n": 453137}, {"c": "南方", "a": "ONLY武汉2", "d": "ONLY风尚女装", "g": 1590460, "n": 363709}, {"c": "北方", "a": "ONLY沈阳", "d": "ONLY时尚女装", "g": 1119594, "n": 244656}, {"c": "北方", "a": "ONLY济南", "d": "ONLY官方穿搭甄选", "g": 959650, "n": 220992}, {"c": "北方", "a": "ONLY北京3", "d": "ONLY官方时髦女装", "g": 855448, "n": 201650}, {"c": "北方", "a": "ONLY服饰搭配-郑州", "d": "ONLY官方时尚服饰", "g": 709755, "n": 201482}, {"c": "南方", "a": "ONLY安徽抖音店", "d": "ONLY安徽", "g": 707710, "n": 152206}, {"c": "南方", "a": "ONLY南京2店", "d": "ONLY时装专卖店衣橱", "g": 639270, "n": 140265}, {"c": "北方", "a": "ONLY长沙", "d": "ONLY官方女装", "g": 603249, "n": 138216}, {"c": "北方", "a": "ONLY石家庄", "d": "ONLY服装专卖店风尚馆", "g": 462285, "n": 126473}, {"c": "北方", "a": "ONLY天津2", "d": "ONLY女装官方号", "g": 403925, "n": 113232}, {"c": "北方", "a": "ONLY北京中心", "d": "ONLY时尚推荐官", "g": 546256, "n": 113010}, {"c": "南方", "a": "ONLY上海", "d": "ONLY上海", "g": 347577, "n": 72384}, {"c": "北方", "a": "ONLY通辽", "d": "ONLY女装服饰", "g": 236259, "n": 57260}, {"c": "南方", "a": "ONLY成都锦宸", "d": "ONLY时装专卖店", "g": 232468, "n": 57140}, {"c": "南方", "a": "ONLY昆明金鹰", "d": "ONLY时装专卖店服饰", "g": 174399, "n": 34183}, {"c": "南方", "a": "ONLY杭州", "d": "ONLY时髦女装", "g": 138807, "n": 29710}, {"c": "北方", "a": "ONLY天津", "d": "ONLY甄选专柜", "g": 89359, "n": 23077}, {"c": "南方", "a": "ONLY苏州中心", "d": "ONLY时装女装专卖店", "g": 24173, "n": 4063}, {"c": "南方", "a": "ONLY深圳kkone", "d": "ONLY绫致服装专卖店", "g": 7558, "n": 2095}], "months": {"cur": "11月", "prev": "10月"}};
+const LS_KEY = 'cityboard_lb_v3';
+const TTL = 48*3600*1000;
+
+function loadRaw(){
+  try{
+    const s = JSON.parse(localStorage.getItem(LS_KEY)||'null');
+    if(s && s.data && s.data.ver && s.data.ver > EMBED.ver && Date.now()-s.savedAt < TTL) return s.data;
+  }catch(e){}
+  return EMBED;
+}
+let RAW = loadRaw();
+function persist(data){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify({data, savedAt:Date.now()})); }catch(e){}
+}
+
+/* ================= 工具 ================= */
+const fmtS = n => Math.round(n).toLocaleString('zh-CN');
+const byNet = (a,b) => b.n - a.n;
+const idxOf = list => { const m={}; list.forEach((x,i)=>m[x.a]=i+1); return m; };
+const valOf = list => { const m={}; list.forEach(x=>m[x.a]=x.n); return m; };
+
+function movementPill(mov, dark){
+  if(mov===undefined) return '';
+  if(mov===null) return '<span class="pill new">NEW</span>';
+  const up = dark ? 'color:#E8836F;background:rgba(232,131,111,.16)' : '';
+  const dn = dark ? 'color:#6FCFA2;background:rgba(90,200,150,.14)' : '';
+  const fl = dark ? 'color:#B9B2A4;background:rgba(255,255,255,.1)' : '';
+  if(mov>0) return `<span class="pill up" style="${up}">↑ ${mov} 名</span>`;
+  if(mov<0) return `<span class="pill down" style="${dn}">↓ ${-mov} 名</span>`;
+  return `<span class="pill flat" style="${fl}">→ 持平</span>`;
+}
+function deltaPill(cur, prev, dark){
+  if(prev===undefined || prev===null) return '<span class="pill flat">前日未开播</span>';
+  const d = cur - prev;
+  const st = dark ? 'color:#E8836F;background:rgba(232,131,111,.16)' : '';
+  const std = dark ? 'color:#6FCFA2;background:rgba(90,200,150,.14)' : '';
+  if(d>0) return `<span class="pill up" style="${st}">较前日 多卖 ¥${fmtS(d)}</span>`;
+  if(d<0) return `<span class="pill down" style="${std}">较前日 少卖 ¥${fmtS(-d)}</span>`;
+  return `<span class="pill flat" style="${dark?'color:#B9B2A4;background:rgba(255,255,255,.1)':''}">较前日 持平</span>`;
+}
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),3400);
+}
+function countUp(el, target, prefix){
+  const dur=900, t0=performance.now();
+  function step(t){
+    const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+    el.textContent = (prefix||'') + fmtS(target*e);
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* ================= 渲染 ================= */
+function renderHero(){
+  const t1 = RAW.t1||[];
+  const s = t1.slice().sort(byNet);
+  const total = t1.reduce((a,b)=>a+b.n,0);
+  const champ = s[0];
+  const now = new Date();
+  document.getElementById('heroDate').innerHTML =
+    `${now.getMonth()+1}月<span class="day">${now.getDate()}日</span> 城市号战报`;
+  const prevTotal = (RAW.t2||[]).reduce((a,b)=>a+b.n,0);
+  const totTag = prevTotal
+    ? `<span class="up">${total>=prevTotal?'▲':'▼'} 较前日 ${total>=prevTotal?'多卖':'少卖'} ¥${fmtS(Math.abs(total-prevTotal))}</span>`
+    : '&nbsp;';
+  document.getElementById('heroStats').innerHTML = `
+    <div class="stat hl"><div class="k">昨日总净销</div><div class="v" id="statTotal">¥0</div><div class="s">${totTag}</div></div>
+    <div class="stat"><div class="k">参战城市号</div><div class="v" id="statCnt">0</div><div class="s">全部计入排名</div></div>
+    <div class="stat"><div class="k">昨日冠军</div><div class="v name">${champ?champ.a:'—'}</div><div class="s">${champ&&champ.d?champ.d:'昨日 NO.1'}</div></div>
+    <div class="stat hl"><div class="k">冠军净销</div><div class="v" id="statChamp">¥0</div><div class="s">昨日 MVP</div></div>`;
+  countUp(document.getElementById('statTotal'), total, '¥');
+  countUp(document.getElementById('statCnt'), t1.length, '');
+  countUp(document.getElementById('statChamp'), champ?champ.n:0, '¥');
+}
+
+function renderDaily(){
+  const t1 = RAW.t1||[], t2 = RAW.t2||[];
+  const prevMap = valOf(t2);
+  const ranked = t1.slice().sort(byNet).map((x,i)=>({...x, rank:i+1}));
+  const podium = document.getElementById('podium');
+  const rows = document.getElementById('dailyRows');
+  if(ranked.length===0){ podium.innerHTML='<div class="sec-desc">暂无数据</div>'; rows.innerHTML=''; return; }
+
+  // 领奖台（DOM 顺序 1-2-3，桌面用 CSS 排成中高旁低；手机竖排）
+  const order = [ranked[0], ranked[1], ranked[2]].filter(Boolean);
+  const medals = ['🥇 昨日 MVP','🥈 第 2 名','🥉 第 3 名'];
+  podium.innerHTML = order.map((x,i)=>{
+    const gap = i>0 ? `距上一名 ¥${fmtS(ranked[i-1].n - x.n)}` : '<span class="champ-tag">昨日冠军</span>';
+    return `<div class="pod p${i+1} fade">
+      <div class="watermark">0${i+1}</div>
+      <div class="medal">${medals[i]}</div>
+      <div class="city">${x.a}</div>
+      <div class="dy">${x.d||'—'}</div>
+      <div class="amt" data-amt="${x.n}">¥0</div>
+      <div class="gap">${gap}</div>
+      <div class="pills">${deltaPill(x.n, prevMap[x.a], i===0)}</div>
+    </div>`;
+  }).join('');
+
+  rows.innerHTML = ranked.slice(3).map(x=>{
+    const gap = fmtS(ranked[x.rank-2].n - x.n);
+    const pct = ranked[0].n ? Math.max(2, Math.round(x.n/ranked[0].n*100)) : 0;
+    return `<div class="row fade">
+      <div class="rk">${x.rank}</div>
+      <div class="who">
+        <div class="city">${x.a}</div>
+        <div class="line2">${x.d||'—'}</div>
+      </div>
+      <div class="track"><i style="width:${pct}%"></i></div>
+      <div class="nums">
+        <div class="amt">¥${fmtS(x.n)}</div>
+        <div class="gap-line">距上一名 ¥${gap}</div>
+        <div class="delta-line">${deltaPill(x.n, prevMap[x.a])}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  podium.querySelectorAll('[data-amt]').forEach(el=>countUp(el, +el.dataset.amt, '¥'));
+  document.getElementById('dailyTag').textContent = `共 ${ranked.length} 个城市号`;
+  setupMore('dailyRows','dailyMore', ranked.length);
+}
+
+function renderChase(){
+  const ranked = (RAW.t1||[]).slice().sort(byNet).map((x,i)=>({...x, rank:i+1}));
+  const races = [];
+  for(let i=1;i<ranked.length;i++) races.push({from:ranked[i], to:ranked[i-1], gap:ranked[i-1].n - ranked[i].n});
+  races.sort((a,b)=>a.gap-b.gap);
+  document.getElementById('chaseGrid').innerHTML = races.slice(0,5).map(r=>`
+    <div class="chase fade">
+      <div class="fire">🔥</div>
+      <div class="info">
+        <div class="pair"><span class="from">${r.from.a}</span> <span class="no">NO.${r.from.rank}</span></div>
+        <div class="gap">距离 NO.${r.to.rank} 仅差 <b>¥${fmtS(r.gap)}</b></div>
+      </div>
+      <div class="tag">正在追赶</div>
+    </div>`).join('');
+}
+
+function renderMtd(){
+  const mtd = RAW.mtd||[], prev = RAW.prev||[];
+  const months = RAW.months||{};
+  const prevMap = idxOf(prev);
+  const ranked = mtd.slice().sort(byNet).map((x,i)=>{
+    const o = {...x, rank:i+1};
+    if(x.a in prevMap){
+      const d = prevMap[x.a] - (i+1);
+      o.mov = d;
+    }else o.mov = null;
+    return o;
+  });
+  document.getElementById('mtdTag').textContent = months.prev ? `名次对比 ${months.prev}` : '当月累计';
+  const topEl = document.getElementById('mtdTop');
+  const rowsEl = document.getElementById('mtdRows');
+  if(ranked.length===0){ topEl.innerHTML='<div class="sec-desc">暂无数据</div>'; rowsEl.innerHTML=''; return; }
+
+  topEl.innerHTML = ranked.slice(0,3).map((x,i)=>{
+    const gap = i>0 ? `距上一名 ¥${fmtS(ranked[i-1].n - x.n)}` : '本月累计领跑';
+    return `<div class="mtd-card m${i+1} fade">
+      <div class="pos">NO.${i+1}${i===0?' · 本月冠军':''}</div>
+      <div class="city">${x.a}</div>
+      <div class="dy">${x.d||'—'}</div>
+      <div class="amt">¥${fmtS(x.n)}</div>
+      <div class="gap-line">${gap}</div>
+      <div class="pills">${movementPill(x.mov, i===0)}</div>
+    </div>`;
+  }).join('');
+
+  rowsEl.innerHTML = ranked.slice(3).map(x=>{
+    const gap = fmtS(ranked[x.rank-2].n - x.n);
+    const pct = ranked[0].n ? Math.max(2, Math.round(x.n/ranked[0].n*100)) : 0;
+    return `<div class="row fade">
+      <div class="rk">${x.rank}</div>
+      <div class="who">
+        <div class="city">${x.a}</div>
+        <div class="line2">${x.d||'—'}</div>
+      </div>
+      <div class="track"><i style="width:${pct}%"></i></div>
+      <div class="nums">
+        <div class="amt">¥${fmtS(x.n)}</div>
+        <div class="gap-line">距上一名 ¥${gap}</div>
+        <div class="delta-line">${movementPill(x.mov)}</div>
+      </div>
+    </div>`;
+  }).join('');
+  setupMore('mtdRows','mtdMore', ranked.length);
+}
+
+/* 手机端「展开全部」 */
+function setupMore(rowsId, btnId, total){
+  const rows = document.getElementById(rowsId);
+  const btn = document.getElementById(btnId);
+  const isMobile = window.matchMedia('(max-width:640px)').matches;
+  if(!isMobile || total<=10){ rows.classList.remove('collapsed'); btn.parentElement.style.display='none'; return; }
+  btn.parentElement.style.display='flex';
+  rows.classList.add('collapsed');
+  btn.textContent = `展开全部 ${total} 个城市号 ↓`;
+  btn.onclick = ()=>{
+    const c = rows.classList.toggle('collapsed');
+    btn.textContent = c ? `展开全部 ${total} 个城市号 ↓` : '收起 ↑';
+  };
+}
+
+function renderVer(){
+  const v = RAW.ver;
+  const m = v && v.match(/^(\d{4})-(\d{2})-(\d{2})-(\d{2})(\d{2})(\d{2})$/);
+  const txt = m ? `数据更新于 ${m[2]}-${m[3]} ${m[4]}:${m[5]}` : '';
+  document.getElementById('verBox').innerHTML = txt + '<br>净销口径 · 每日更新';
+  document.getElementById('footVer').textContent = txt ? `当前数据版本 ${v}` : '';
+}
+
+function renderAll(){
+  renderHero();
+  renderDaily();
+  renderChase();
+  renderMtd();
+  renderVer();
+}
+
+/* ================= 上传 Excel ================= */
+function classifySheets(names){
+  let t1=null,t2=null,mtd=null,prev=null;
+  const ms=[];
+  for(const n of names){
+    if(/昨日|昨天|T-1/.test(n)) t1=n;
+    else if(/前日|前天|T-2/.test(n)) t2=n;
+    else if(n.trim().toUpperCase()==='MTD') mtd=n;
+    else{ const m=n.match(/(\d{1,2})月/); if(m) ms.push({m:+m[1], n}); }
+  }
+  const hasDec = ms.some(x=>x.m===12), hasJan = ms.some(x=>x.m===1);
+  ms.sort((a,b)=>{
+    const ya=(a.m===1&&hasDec)?0:1, yb=(b.m===1&&hasDec)?0:1;
+    if(ya!==yb) return ya-yb;
+    return b.m-a.m;
+  });
+  if(ms.length){
+    mtd = mtd || ms[0].n;
+    if(ms.length>1) prev=ms[1].n;
+  }
+  return {t1,t2,mtd,prev,months:{cur: ms.length?ms[0].m+'月':'', prev: ms.length>1?ms[1].m+'月':''}};
+}
+function parseSheetData(ws){
+  const rows = XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+  if(!rows.length) return [];
+  const h = rows[0].map(x=>String(x).trim());
+  const find = fn => h.findIndex(fn);
+  const iC = find(x=>x==='渠道');
+  const iA = find(x=>x==='账号');            // 精确匹配，避免吃到「抖音账号名」
+  const iD = find(x=>x.includes('抖音账号名')||/author/i.test(x));
+  let iG = find(x=>x.includes('毛销'));
+  if(iG<0) iG = find(x=>/sales value|gmv/i.test(x) && !/net/i.test(x));
+  const iN = find(x=>x.includes('净销')||/net/i.test(x));
+  const out=[];
+  for(let r=1;r<rows.length;r++){
+    const row=rows[r];
+    const a = iA>=0? row[iA]:null;
+    const n = iN>=0? parseFloat(row[iN]):NaN;
+    if(!a || isNaN(n)) continue;
+    const g = iG>=0? parseFloat(row[iG])||0:0;
+    out.push({
+      c: iC>=0? String(row[iC]||''):'',
+      a: String(a).trim(),
+      d: iD>=0? String(row[iD]||'').trim():'',
+      g: Math.round(g), n: Math.round(n)
+    });
+  }
+  return out;
+}
+document.getElementById('uploadBtn').addEventListener('click',()=>{
+  if(typeof XLSX==='undefined'){ toast('解析组件未加载完成，请检查网络后刷新重试'); return; }
+  document.getElementById('fileInput').click();
+});
+document.getElementById('fileInput').addEventListener('change',e=>{
+  const f = e.target.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = ev=>{
+    try{
+      const wb = XLSX.read(new Uint8Array(ev.target.result),{type:'array'});
+      const cls = classifySheets(wb.SheetNames);
+      const d = {ver:null,t1:[],t2:[],mtd:[],prev:[],months:cls.months};
+      if(cls.t1) d.t1 = parseSheetData(wb.Sheets[cls.t1]);
+      if(cls.t2) d.t2 = parseSheetData(wb.Sheets[cls.t2]);
+      if(cls.mtd) d.mtd = parseSheetData(wb.Sheets[cls.mtd]);
+      if(cls.prev) d.prev = parseSheetData(wb.Sheets[cls.prev]);
+      if(!d.t1.length && !d.mtd.length){ toast('未能识别到有效数据，请确认上传的是《抖音城市号数据看板.xlsx》'); return; }
+      const now=new Date(), p=x=>String(x).padStart(2,'0');
+      d.ver = `${now.getFullYear()}-${p(now.getMonth()+1)}-${p(now.getDate())}-${p(now.getHours())}${p(now.getMinutes())}${p(now.getSeconds())}`;
+      RAW = d;
+      persist(d);
+      renderAll();
+      window.scrollTo({top:0,behavior:'smooth'});
+      toast(`✅ 更新成功：昨日 ${d.t1.length} 个 / 本月 ${d.mtd.length} 个城市号`);
+    }catch(err){
+      console.error(err);
+      toast('解析失败：'+(err.message||'未知错误'));
+    }
+    e.target.value='';
+  };
+  reader.readAsArrayBuffer(f);
+});
+
+renderAll();
+window.addEventListener('resize',()=>{
+  clearTimeout(window._rz);
+  window._rz=setTimeout(()=>{ renderDaily(); renderMtd(); },200);
+});
+</script>
+</body>
+</html>
