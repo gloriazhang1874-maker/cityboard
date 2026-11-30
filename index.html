@@ -92,6 +92,8 @@ h1{font-size:21px;font-weight:900;letter-spacing:.5px}
 }
 .pod.p1 .amt{font-size:26px;color:#9A7514}
 .rk-tag{font-size:10px;color:var(--muted);margin-top:6px;letter-spacing:2px}
+.pod .dy{font-size:10.5px;font-weight:600;color:var(--muted);margin-top:3px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod.p1 .dy{font-size:12px}
 .pod-diff{font-size:12px;font-weight:800;margin-top:5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pod-diff.up{color:var(--up)}
 .pod-diff.down{color:var(--down)}
@@ -103,6 +105,7 @@ h1{font-size:21px;font-weight:900;letter-spacing:.5px}
   .pod.p1{padding:20px 6px 14px}
   .medal{font-size:20px}.pod.p1 .medal{font-size:26px}
   .city{font-size:12px;margin-top:6px}.pod.p1 .city{font-size:14px}
+  .pod .dy{font-size:9.5px;margin-top:2px}.pod.p1 .dy{font-size:10.5px}
   .amt{font-size:14px;margin-top:4px}.pod.p1 .amt{font-size:17px}
   .pod-diff{font-size:10.5px;margin-top:3px}.pod.p1 .pod-diff{font-size:11.5px}
   .rk-tag{display:none}
@@ -122,6 +125,8 @@ h1{font-size:21px;font-weight:900;letter-spacing:.5px}
   background:#F2EDE2;border-radius:8px;font-weight:900;font-size:14px;color:var(--ink);
 }
 .who{flex:1;min-width:0;font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .city-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .dy-n{font-size:11px;font-weight:600;color:var(--muted);margin-top:2px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nums{display:flex;align-items:center;gap:12px;flex:none}
 .amt-s{font-weight:900;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .diff{
@@ -196,7 +201,7 @@ footer{margin-top:28px;display:flex;align-items:center;justify-content:space-bet
 <canvas id="confetti"></canvas>
 
 <script>
-const RAW = {"ver": "2026-11-27-173918", "t1": [{"a": "ONLY徐州", "n": 136067}, {"a": "ONLY江阴", "n": 130376}, {"a": "ONLY重庆", "n": 121516}, {"a": "ONLY郑州熙地港", "n": 92858}, {"a": "ONLY徐州2号", "n": 89312}, {"a": "ONLY无锡", "n": 72170}, {"a": "ONLY成都龙湖店", "n": 67311}, {"a": "ONLY南京", "n": 64193}, {"a": "ONLY济南", "n": 56181}, {"a": "ONLY成都", "n": 55556}, {"a": "ONLY重庆时代天街", "n": 44306}, {"a": "ONLY成都春熙店", "n": 40787}, {"a": "ONLY成都锦宸", "n": 38996}, {"a": "ONLY北京·西单大悦城", "n": 31117}, {"a": "ONLY武汉2", "n": 26074}, {"a": "ONLY天津", "n": 21430}, {"a": "ONLY安徽抖音店", "n": 19752}, {"a": "ONLY南京2店", "n": 18928}, {"a": "ONLY常州", "n": 14480}, {"a": "ONLY北京中心", "n": 14238}, {"a": "ONLY服饰搭配-郑州", "n": 12978}, {"a": "ONLY沈阳", "n": 11618}, {"a": "ONLY北京3", "n": 9127}, {"a": "ONLY长沙", "n": 9106}, {"a": "ONLY石家庄", "n": 8843}, {"a": "ONLY通辽", "n": 3658}, {"a": "ONLY天津2", "n": 3623}, {"a": "ONLY长沙2", "n": 3407}, {"a": "ONLY深圳kkone", "n": 3393}, {"a": "ONLY黑龙江2", "n": 2940}, {"a": "ONLY杭州", "n": 2556}, {"a": "ONLY昆明金鹰", "n": 1296}], "t2": [{"a": "ONLY徐州", "n": 183520}, {"a": "ONLY南京", "n": 103702}, {"a": "ONLY江阴", "n": 81371}, {"a": "ONLY无锡", "n": 72253}, {"a": "ONLY重庆", "n": 63136}, {"a": "ONLY徐州2号", "n": 59446}, {"a": "ONLY成都龙湖店", "n": 52972}, {"a": "ONLY郑州熙地港", "n": 44190}, {"a": "ONLY成都春熙店", "n": 42935}, {"a": "ONLY重庆时代天街", "n": 41219}, {"a": "ONLY沈阳", "n": 29823}, {"a": "ONLY北京·西单大悦城", "n": 27766}, {"a": "ONLY济南", "n": 26509}, {"a": "ONLY武汉2", "n": 25635}, {"a": "ONLY常州", "n": 24002}, {"a": "ONLY长沙", "n": 18299}, {"a": "ONLY北京中心", "n": 17997}, {"a": "ONLY服饰搭配-郑州", "n": 16591}, {"a": "ONLY安徽抖音店", "n": 15606}, {"a": "ONLY石家庄", "n": 12582}, {"a": "ONLY天津", "n": 8501}, {"a": "ONLY北京3", "n": 7524}, {"a": "ONLY天津2", "n": 5231}, {"a": "ONLY长沙2", "n": 4334}, {"a": "ONLY通辽", "n": 3281}, {"a": "ONLY上海", "n": 3274}, {"a": "ONLY成都", "n": 1940}, {"a": "ONLY苏州中心", "n": 1581}, {"a": "ONLY昆明金鹰", "n": 1565}, {"a": "ONLY杭州", "n": 959}, {"a": "ONLY南京2店", "n": 907}, {"a": "ONLY深圳kkone", "n": 899}, {"a": "ONLY黑龙江2", "n": 587}], "mtd": [{"a": "ONLY徐州", "n": 1343361}, {"a": "ONLY重庆", "n": 1338018}, {"a": "ONLY南京", "n": 1275624}, {"a": "ONLY成都", "n": 953265}, {"a": "ONLY无锡", "n": 897195}, {"a": "ONLY江阴", "n": 843001}, {"a": "ONLY徐州2号", "n": 752995}, {"a": "ONLY成都龙湖店", "n": 726034}, {"a": "ONLY北京·西单大悦城", "n": 685544}, {"a": "ONLY成都春熙店", "n": 652063}, {"a": "ONLY郑州熙地港", "n": 647014}, {"a": "ONLY重庆时代天街", "n": 433879}, {"a": "ONLY沈阳", "n": 316328}, {"a": "ONLY常州", "n": 311756}, {"a": "ONLY济南", "n": 270749}, {"a": "ONLY武汉2", "n": 253155}, {"a": "ONLY长沙", "n": 233914}, {"a": "ONLY服饰搭配-郑州", "n": 186750}, {"a": "ONLY成都锦宸", "n": 186046}, {"a": "ONLY北京中心", "n": 185500}, {"a": "ONLY北京3", "n": 172606}, {"a": "ONLY安徽抖音店", "n": 157895}, {"a": "ONLY天津", "n": 142263}, {"a": "ONLY南京2店", "n": 136384}, {"a": "ONLY石家庄", "n": 105847}, {"a": "ONLY天津2", "n": 75473}, {"a": "ONLY通辽", "n": 55348}, {"a": "ONLY上海", "n": 34651}, {"a": "ONLY昆明金鹰", "n": 30550}, {"a": "ONLY黑龙江2", "n": 24072}, {"a": "ONLY长沙2", "n": 17756}, {"a": "ONLY杭州", "n": 17136}, {"a": "ONLY深圳kkone", "n": 12356}, {"a": "ONLY苏州中心", "n": 3942}], "prev": [{"a": "ONLY重庆", "n": 1806382}, {"a": "ONLY徐州", "n": 1167513}, {"a": "ONLY江阴", "n": 1047949}, {"a": "ONLY南京", "n": 1045918}, {"a": "ONLY无锡", "n": 1039868}, {"a": "ONLY成都", "n": 1039184}, {"a": "ONLY北京·西单大悦城", "n": 908579}, {"a": "ONLY成都龙湖店", "n": 807260}, {"a": "ONLY郑州熙地港", "n": 770799}, {"a": "ONLY成都春熙店", "n": 713584}, {"a": "ONLY徐州2号", "n": 557917}, {"a": "ONLY常州", "n": 486553}, {"a": "ONLY重庆时代天街", "n": 453137}, {"a": "ONLY武汉2", "n": 363709}, {"a": "ONLY沈阳", "n": 244656}, {"a": "ONLY济南", "n": 220992}, {"a": "ONLY北京3", "n": 201650}, {"a": "ONLY服饰搭配-郑州", "n": 201482}, {"a": "ONLY安徽抖音店", "n": 152206}, {"a": "ONLY南京2店", "n": 140265}, {"a": "ONLY长沙", "n": 138216}, {"a": "ONLY石家庄", "n": 126473}, {"a": "ONLY天津2", "n": 113232}, {"a": "ONLY北京中心", "n": 113010}, {"a": "ONLY上海", "n": 72384}, {"a": "ONLY通辽", "n": 57260}, {"a": "ONLY成都锦宸", "n": 57140}, {"a": "ONLY昆明金鹰", "n": 34183}, {"a": "ONLY杭州", "n": 29710}, {"a": "ONLY天津", "n": 23077}, {"a": "ONLY苏州中心", "n": 4063}, {"a": "ONLY深圳kkone", "n": 2095}], "months": {"cur": "11月", "prev": "10月"}};
+const RAW = {"ver": "2026-11-30-143804", "t1": [{"a": "ONLY徐州", "d": "ONLY服饰", "n": 253351}, {"a": "ONLY郑州熙地港", "d": "ONLY郑州女装", "n": 169191}, {"a": "ONLY成都龙湖店", "d": "ONLY轻奢服饰", "n": 89951}, {"a": "ONLY成都", "d": "ONLY时尚服饰", "n": 88552}, {"a": "ONLY徐州2号", "d": "ONLY时装专卖店生活馆", "n": 77230}, {"a": "ONLY重庆", "d": "ONLY服饰与配件", "n": 76829}, {"a": "ONLY无锡", "d": "ONLY女装", "n": 75137}, {"a": "ONLY成都春熙店", "d": "ONLY精选女装", "n": 63850}, {"a": "ONLY南京", "d": "ONLY官方服饰", "n": 62590}, {"a": "ONLY北京·西单大悦城", "d": "ONLY北京", "n": 61889}, {"a": "ONLY沈阳", "d": "ONLY时尚女装", "n": 58481}, {"a": "ONLY安徽抖音店", "d": "ONLY安徽", "n": 54698}, {"a": "ONLY江阴", "d": "ONLY江阴店", "n": 52862}, {"a": "ONLY济南", "d": "ONLY官方穿搭甄选", "n": 44511}, {"a": "ONLY武汉2", "d": "ONLY风尚女装", "n": 38307}, {"a": "ONLY重庆时代天街", "d": "ONLY时代天街", "n": 35231}, {"a": "ONLY成都锦宸", "d": "ONLY时装专卖店", "n": 31139}, {"a": "ONLY北京中心", "d": "ONLY时尚推荐官", "n": 27855}, {"a": "ONLY南京2店", "d": "ONLY时装专卖店衣橱", "n": 25574}, {"a": "ONLY常州", "d": "ONLY常州店", "n": 24551}, {"a": "ONLY天津", "d": "ONLY甄选专柜", "n": 18162}, {"a": "ONLY北京3", "d": "ONLY官方时髦女装", "n": 18135}, {"a": "ONLY长沙", "d": "ONLY官方女装", "n": 16938}, {"a": "ONLY服饰搭配-郑州", "d": "ONLY官方时尚服饰", "n": 13247}, {"a": "ONLY石家庄", "d": "ONLY服装专卖店风尚馆", "n": 5587}, {"a": "ONLY杭州", "d": "ONLY时髦女装", "n": 3116}, {"a": "ONLY昆明金鹰", "d": "ONLY时装专卖店服饰", "n": 2973}, {"a": "ONLY天津2", "d": "ONLY女装官方号", "n": 2840}, {"a": "ONLY长沙2", "d": "ONLY服装专卖店轻奢女装", "n": 2661}, {"a": "ONLY通辽", "d": "ONLY女装服饰", "n": 2540}, {"a": "ONLY上海", "d": "ONLY上海", "n": 2261}, {"a": "ONLY深圳kkone", "d": "ONLY绫致服装专卖店", "n": 1608}, {"a": "ONLY苏州中心", "d": "ONLY时装女装专卖店", "n": 1454}], "t2": [{"a": "ONLY徐州", "d": "ONLY服饰", "n": 161349}, {"a": "ONLY郑州熙地港", "d": "ONLY郑州女装", "n": 98640}, {"a": "ONLY成都", "d": "ONLY时尚服饰", "n": 84554}, {"a": "ONLY南京", "d": "ONLY官方服饰", "n": 83288}, {"a": "ONLY成都龙湖店", "d": "ONLY轻奢服饰", "n": 81831}, {"a": "ONLY徐州2号", "d": "ONLY时装专卖店生活馆", "n": 72845}, {"a": "ONLY重庆", "d": "ONLY服饰与配件", "n": 57850}, {"a": "ONLY无锡", "d": "ONLY女装", "n": 57847}, {"a": "ONLY江阴", "d": "ONLY江阴店", "n": 57641}, {"a": "ONLY济南", "d": "ONLY官方穿搭甄选", "n": 55420}, {"a": "ONLY成都春熙店", "d": "ONLY精选女装", "n": 46791}, {"a": "ONLY沈阳", "d": "ONLY时尚女装", "n": 34924}, {"a": "ONLY北京·西单大悦城", "d": "ONLY北京", "n": 34148}, {"a": "ONLY武汉2", "d": "ONLY风尚女装", "n": 30582}, {"a": "ONLY成都锦宸", "d": "ONLY时装专卖店", "n": 30130}, {"a": "ONLY重庆时代天街", "d": "ONLY时代天街", "n": 27707}, {"a": "ONLY服饰搭配-郑州", "d": "ONLY官方时尚服饰", "n": 24454}, {"a": "ONLY常州", "d": "ONLY常州店", "n": 23897}, {"a": "ONLY南京2店", "d": "ONLY时装专卖店衣橱", "n": 21566}, {"a": "ONLY安徽抖音店", "d": "ONLY安徽", "n": 19098}, {"a": "ONLY北京中心", "d": "ONLY时尚推荐官", "n": 16408}, {"a": "ONLY北京3", "d": "ONLY官方时髦女装", "n": 13089}, {"a": "ONLY天津", "d": "ONLY甄选专柜", "n": 9380}, {"a": "ONLY石家庄", "d": "ONLY服装专卖店风尚馆", "n": 4687}, {"a": "ONLY长沙", "d": "ONLY官方女装", "n": 4198}, {"a": "ONLY杭州", "d": "ONLY时髦女装", "n": 3610}, {"a": "ONLY黑龙江2", "d": "ONLY服装专卖店甄选女装", "n": 3239}, {"a": "ONLY通辽", "d": "ONLY女装服饰", "n": 3011}, {"a": "ONLY上海", "d": "ONLY上海", "n": 2720}, {"a": "ONLY长沙2", "d": "ONLY服装专卖店轻奢女装", "n": 1942}, {"a": "ONLY天津2", "d": "ONLY女装官方号", "n": 1860}, {"a": "ONLY昆明金鹰", "d": "ONLY时装专卖店服饰", "n": 1175}, {"a": "ONLY苏州中心", "d": "ONLY时装女装专卖店", "n": 518}], "mtd": [{"a": "ONLY徐州", "d": "ONLY服饰", "n": 1583358}, {"a": "ONLY重庆", "d": "ONLY服饰与配件", "n": 1368589}, {"a": "ONLY南京", "d": "ONLY官方服饰", "n": 1231105}, {"a": "ONLY成都", "d": "ONLY时尚服饰", "n": 1036322}, {"a": "ONLY无锡", "d": "ONLY女装", "n": 951646}, {"a": "ONLY江阴", "d": "ONLY江阴店", "n": 871097}, {"a": "ONLY郑州熙地港", "d": "ONLY郑州女装", "n": 868462}, {"a": "ONLY成都龙湖店", "d": "ONLY轻奢服饰", "n": 853961}, {"a": "ONLY徐州2号", "d": "ONLY时装专卖店生活馆", "n": 825403}, {"a": "ONLY北京·西单大悦城", "d": "ONLY北京", "n": 761447}, {"a": "ONLY成都春熙店", "d": "ONLY精选女装", "n": 694513}, {"a": "ONLY重庆时代天街", "d": "ONLY时代天街", "n": 452625}, {"a": "ONLY沈阳", "d": "ONLY时尚女装", "n": 401712}, {"a": "ONLY济南", "d": "ONLY官方穿搭甄选", "n": 349961}, {"a": "ONLY常州", "d": "ONLY常州店", "n": 333078}, {"a": "ONLY武汉2", "d": "ONLY风尚女装", "n": 290230}, {"a": "ONLY成都锦宸", "d": "ONLY时装专卖店", "n": 248727}, {"a": "ONLY长沙", "d": "ONLY官方女装", "n": 240906}, {"a": "ONLY服饰搭配-郑州", "d": "ONLY官方时尚服饰", "n": 214488}, {"a": "ONLY安徽抖音店", "d": "ONLY安徽", "n": 209525}, {"a": "ONLY北京中心", "d": "ONLY时尚推荐官", "n": 206388}, {"a": "ONLY北京3", "d": "ONLY官方时髦女装", "n": 198682}, {"a": "ONLY南京2店", "d": "ONLY时装专卖店衣橱", "n": 182095}, {"a": "ONLY天津", "d": "ONLY甄选专柜", "n": 147380}, {"a": "ONLY石家庄", "d": "ONLY服装专卖店风尚馆", "n": 102608}, {"a": "ONLY天津2", "d": "ONLY女装官方号", "n": 74547}, {"a": "ONLY通辽", "d": "ONLY女装服饰", "n": 56645}, {"a": "ONLY上海", "d": "ONLY上海", "n": 36052}, {"a": "ONLY昆明金鹰", "d": "ONLY时装专卖店服饰", "n": 32959}, {"a": "ONLY黑龙江2", "d": "ONLY服装专卖店甄选女装", "n": 25500}, {"a": "ONLY杭州", "d": "ONLY时髦女装", "n": 21034}, {"a": "ONLY长沙2", "d": "ONLY服装专卖店轻奢女装", "n": 18901}, {"a": "ONLY深圳kkone", "d": "ONLY绫致服装专卖店", "n": 11002}, {"a": "ONLY苏州中心", "d": "ONLY时装女装专卖店", "n": 4717}], "prev": [{"a": "ONLY重庆", "d": "ONLY服饰与配件", "n": 1806382}, {"a": "ONLY徐州", "d": "ONLY服饰", "n": 1167513}, {"a": "ONLY江阴", "d": "ONLY江阴店", "n": 1047949}, {"a": "ONLY南京", "d": "ONLY官方服饰", "n": 1045918}, {"a": "ONLY无锡", "d": "ONLY女装", "n": 1039868}, {"a": "ONLY成都", "d": "ONLY时尚服饰", "n": 1039184}, {"a": "ONLY北京·西单大悦城", "d": "ONLY北京", "n": 908579}, {"a": "ONLY成都龙湖店", "d": "ONLY轻奢服饰", "n": 807260}, {"a": "ONLY郑州熙地港", "d": "ONLY郑州女装", "n": 770799}, {"a": "ONLY成都春熙店", "d": "ONLY精选女装", "n": 713584}, {"a": "ONLY徐州2号", "d": "ONLY时装专卖店生活馆", "n": 557917}, {"a": "ONLY常州", "d": "ONLY常州店", "n": 486553}, {"a": "ONLY重庆时代天街", "d": "ONLY时代天街", "n": 453137}, {"a": "ONLY武汉2", "d": "ONLY风尚女装", "n": 363709}, {"a": "ONLY沈阳", "d": "ONLY时尚女装", "n": 244656}, {"a": "ONLY济南", "d": "ONLY官方穿搭甄选", "n": 220992}, {"a": "ONLY北京3", "d": "ONLY官方时髦女装", "n": 201650}, {"a": "ONLY服饰搭配-郑州", "d": "ONLY官方时尚服饰", "n": 201482}, {"a": "ONLY安徽抖音店", "d": "ONLY安徽", "n": 152206}, {"a": "ONLY南京2店", "d": "ONLY时装专卖店衣橱", "n": 140265}, {"a": "ONLY长沙", "d": "ONLY官方女装", "n": 138216}, {"a": "ONLY石家庄", "d": "ONLY服装专卖店风尚馆", "n": 126473}, {"a": "ONLY天津2", "d": "ONLY女装官方号", "n": 113232}, {"a": "ONLY北京中心", "d": "ONLY时尚推荐官", "n": 113010}, {"a": "ONLY上海", "d": "ONLY上海", "n": 72384}, {"a": "ONLY通辽", "d": "ONLY女装服饰", "n": 57260}, {"a": "ONLY成都锦宸", "d": "ONLY时装专卖店", "n": 57140}, {"a": "ONLY昆明金鹰", "d": "ONLY时装专卖店服饰", "n": 34183}, {"a": "ONLY杭州", "d": "ONLY时髦女装", "n": 29710}, {"a": "ONLY天津", "d": "ONLY甄选专柜", "n": 23077}, {"a": "ONLY苏州中心", "d": "ONLY时装女装专卖店", "n": 4063}, {"a": "ONLY深圳kkone", "d": "ONLY绫致服装专卖店", "n": 2095}], "months": {"cur": "11月", "prev": "10月"}};
 
 /* ---------- 工具 ---------- */
 const fmt = n => '¥' + Number(n).toLocaleString('zh-CN');
@@ -283,6 +288,7 @@ function render(){
         return `<div class="pod ${cls}">
           <div class="medal">${medal}</div>
           <div class="city">${x.a}</div>
+          ${x.d?`<div class="dy">${x.d}</div>`:''}
           <div class="amt">${fmt(x.n)}</div>
           ${extra}
           <div class="rk-tag">NO.${r}</div>
@@ -307,7 +313,10 @@ function render(){
     }
     return `<div class="row">
       <div class="rk">${x.rank}</div>
-      <div class="who">${x.a}</div>
+      <div class="who">
+        <div class="city-n">${x.a}</div>
+        ${x.d?`<div class="dy-n">抖音账号：${x.d}</div>`:''}
+      </div>
       <div class="nums">
         <div class="amt-s">${fmt(x.n)}</div>
         ${diff}
@@ -422,14 +431,15 @@ function parseSheet(ws){
   if(!rows.length) return [];
   const headers=rows[0].map(h=>String(h||'').trim());
   const idxA=headers.findIndex(h=>h==='账号');
-  const idxN=headers.findIndex(h=>h.includes('净销')||h.includes('Net'));
+  const idxD=headers.findIndex(h=>h==='抖音账号名');
+  const idxN=headers.findIndex(h=>(h.includes('净销')||h.includes('Net'))&&!h.includes('抖音'));
   if(idxA<0||idxN<0) return [];
   const out=[];
   for(let i=1;i<rows.length;i++){
     const r=rows[i]; if(!r) continue;
     const a=r[idxA], n=r[idxN];
     if(!a||typeof n!=='number'||isNaN(n)) continue;
-    out.push({a:String(a).trim(), n:Math.round(n)});
+    out.push({a:String(a).trim(), d:idxD>=0&&r[idxD]?String(r[idxD]).trim():'', n:Math.round(n)});
   }
   return out;
 }
